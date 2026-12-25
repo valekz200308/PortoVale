@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VKZ — Valerian Kamil Zaeni</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,14 +120,34 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 24px;
+            gap: 0;
+            padding: 0 22px 0 12px;
             text-decoration: none;
             color: var(--ink);
             font-weight: 700;
             font-size: 1.15rem;
             letter-spacing: -0.02em;
             border-right: var(--border-w) solid var(--ink);
+        }
+
+        .brand-logo {
+            height: 54px;
+            width: 54px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .brand-logo--carbon {
+            display: none;
+        }
+
+        [data-theme="carbon"] .brand-logo--paper {
+            display: none;
+        }
+
+        [data-theme="carbon"] .brand-logo--carbon {
+            display: block;
         }
 
         .brand-tag {
@@ -859,8 +881,10 @@
 
     <header>
         <div class="nav-inner">
-            <a href="#profil" class="brand">
-                V.KZ <span class="brand-tag mono">SPEC</span>
+            <a href="#profil" class="brand" aria-label="Beranda VKZ">
+                <img src="img/logo.png" alt="Logo V.KZ" width="54" height="54" class="brand-logo brand-logo--paper">
+                <img src="img/logo-carbon.png" alt="Logo V.KZ" width="54" height="54" class="brand-logo brand-logo--carbon">
+                <span class="brand-tag mono">SPEC</span>
             </a>
 
             <ul class="nav-links mono">
