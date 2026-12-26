@@ -2,7 +2,8 @@
 <html lang="id" data-theme="paper">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f1efe9" id="themeColorMeta">
     <title>VKZ — Valerian Kamil Zaeni</title>
     <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
     <link rel="apple-touch-icon" href="img/favicon.png">
@@ -50,6 +51,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         body {
@@ -61,7 +63,7 @@
                 linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
             background-size: 36px 36px;
-            overflow-x: hidden;
+            overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -69,10 +71,19 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        a,
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
         a:focus-visible,
         button:focus-visible {
             outline: 3px solid var(--accent);
             outline-offset: 2px;
+        }
+
+        main section[id] {
+            scroll-margin-top: 62px;
         }
 
         /* --- Top Telemetry Bar --- */
@@ -128,6 +139,7 @@
             font-size: 1.15rem;
             letter-spacing: -0.02em;
             border-right: var(--border-w) solid var(--ink);
+            white-space: nowrap;
         }
 
         .brand-logo {
@@ -184,25 +196,61 @@
             transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .nav-links a span {
+        .nav-links a .nav-num {
             color: var(--muted);
             font-weight: 400;
         }
 
-        .nav-links a:hover,
         .nav-links a.active {
             background: var(--accent);
             color: var(--accent-ink);
         }
 
-        .nav-links a:hover span,
-        .nav-links a.active span {
+        .nav-links a.active .nav-num {
             color: var(--accent-ink);
         }
 
         .header-controls {
             display: flex;
             align-items: stretch;
+        }
+
+        /* --- Language Switcher --- */
+        .lang-switch {
+            display: flex;
+            align-items: stretch;
+            border-left: var(--border-w) solid var(--ink);
+            background: var(--surface);
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            padding: 0 13px;
+            cursor: pointer;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn + .lang-btn {
+            border-left: 1px solid var(--grid-line);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .lang-btn:active {
+            background: var(--ink);
+            color: var(--bg);
         }
 
         .theme-btn,
@@ -220,8 +268,15 @@
             transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .theme-btn:hover,
-        .menu-btn:hover {
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .theme-btn:active,
+        .menu-btn:active {
             background: var(--ink);
             color: var(--bg);
         }
@@ -234,8 +289,19 @@
 
         .mobile-menu {
             display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
             background: var(--surface);
             border-bottom: var(--border-w) solid var(--ink);
+            box-shadow: 0 6px 0 var(--ink);
+            max-height: calc(100dvh - 56px);
+            overflow-y: auto;
+        }
+
+        [data-theme="carbon"] .mobile-menu {
+            box-shadow: 0 6px 0 var(--accent);
         }
 
         .mobile-menu.open {
@@ -244,16 +310,26 @@
         }
 
         .mobile-menu a {
-            padding: 15px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 52px;
+            padding: 14px 20px;
             text-decoration: none;
             color: var(--ink);
             font-weight: 700;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             border-top: 1px solid var(--ink);
+            transition: background-color 0.12s ease, color 0.12s ease;
         }
 
-        .mobile-menu a:hover {
+        .mobile-menu a:first-child {
+            border-top: 0;
+        }
+
+        .mobile-menu a.active,
+        .mobile-menu a:active {
             background: var(--accent);
             color: var(--accent-ink);
         }
@@ -311,6 +387,7 @@
             background: var(--accent);
             color: var(--accent-ink);
             padding: 0 10px;
+            margin-top: 2px;
         }
 
         .hero-desc {
@@ -353,18 +430,13 @@
             box-shadow: var(--shadow-sm);
         }
 
-        .btn:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0 var(--ink);
-        }
-
-        [data-theme="carbon"] .btn:hover {
-            box-shadow: 6px 6px 0 var(--accent);
-        }
-
         .btn:active {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        [data-theme="carbon"] .btn:active {
+            box-shadow: 1px 1px 0 var(--accent);
         }
 
         .hero-specs {
@@ -448,10 +520,6 @@
             transition: transform 0.35s ease;
         }
 
-        .photo-frame:hover .photo-box img {
-            transform: scale(1.03);
-        }
-
         .photo-caption {
             margin-top: 12px;
             padding-top: 10px;
@@ -484,10 +552,6 @@
             animation: slide 22s linear infinite;
         }
 
-        .marquee:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
         @keyframes slide {
             from { transform: translateX(0); }
             to { transform: translateX(-50%); }
@@ -518,6 +582,7 @@
             padding: 5px 10px;
             border: var(--border-w) solid var(--ink);
             background: var(--surface);
+            white-space: nowrap;
         }
 
         /* --- Exposed-Grid Skills Matrix --- */
@@ -540,11 +605,6 @@
             transition: background-color 0.16s ease, color 0.16s ease;
         }
 
-        .skill-cell:hover {
-            background: var(--ink);
-            color: var(--bg);
-        }
-
         .skill-head {
             display: flex;
             justify-content: space-between;
@@ -553,10 +613,6 @@
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--muted);
-        }
-
-        .skill-cell:hover .skill-head {
-            color: var(--accent);
         }
 
         .skill-body {
@@ -585,6 +641,13 @@
             margin: 0;
             font-size: 1.35rem;
             letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 961px) {
+            .skills-grid > .skill-cell:last-child:nth-child(3n + 1) {
+                grid-column: 1 / -1;
+                min-height: 145px;
+            }
         }
 
         /* --- Featured Project Case File --- */
@@ -625,6 +688,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             font-size: 0.78rem;
             border-bottom: 1px solid rgba(242, 240, 234, 0.16);
             padding-bottom: 8px;
@@ -749,10 +813,9 @@
             border-bottom: 0;
         }
 
-        .social-row:hover {
+        .social-row:active {
             background: var(--accent);
             color: var(--accent-ink);
-            padding-left: 46px;
         }
 
         .social-label {
@@ -789,13 +852,64 @@
             color: var(--muted);
         }
 
+        /* --- Hover Effects (Hanya Perangkat Ber-Pointer) --- */
+        @media (hover: hover) {
+            .nav-links a:hover {
+                background: var(--accent);
+                color: var(--accent-ink);
+            }
+
+            .nav-links a:hover .nav-num {
+                color: var(--accent-ink);
+            }
+
+            .lang-btn:not(.active):hover,
+            .theme-btn:hover,
+            .menu-btn:hover {
+                background: var(--ink);
+                color: var(--bg);
+            }
+
+            .btn:hover {
+                transform: translate(-2px, -2px);
+                box-shadow: 6px 6px 0 var(--ink);
+            }
+
+            [data-theme="carbon"] .btn:hover {
+                box-shadow: 6px 6px 0 var(--accent);
+            }
+
+            .photo-frame:hover .photo-box img {
+                transform: scale(1.03);
+            }
+
+            .marquee:hover .marquee-track {
+                animation-play-state: paused;
+            }
+
+            .skill-cell:hover {
+                background: var(--ink);
+                color: var(--bg);
+            }
+
+            .skill-cell:hover .skill-head {
+                color: var(--accent);
+            }
+
+            .social-row:hover {
+                background: var(--accent);
+                color: var(--accent-ink);
+                padding-left: 46px;
+            }
+        }
+
         /* --- Reduced Motion --- */
         @media (prefers-reduced-motion: reduce) {
             .marquee-track { animation: none; }
             * { transition: none !important; scroll-behavior: auto !important; }
         }
 
-        /* --- Responsive --- */
+        /* --- Responsive: Tablet (<= 960px) --- */
         @media (max-width: 960px) {
             .hero,
             .project-case,
@@ -810,12 +924,23 @@
                 border-bottom: var(--border-w) solid var(--ink);
             }
 
-            .hero-specs {
-                margin: 0 -44px -52px;
+            .hero-right {
+                padding: 28px 24px 34px;
+            }
+
+            .photo-frame {
+                max-width: 340px;
+                width: 100%;
+                margin: 0 auto;
             }
 
             .skills-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid > .skill-cell:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                min-height: 145px;
             }
 
             .nav-links {
@@ -823,51 +948,340 @@
             }
 
             .menu-btn {
-                display: block;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
         }
 
+        /* --- Responsive: Mobile (<= 600px) --- */
         @media (max-width: 600px) {
-            .hero-left,
-            .hero-right,
-            .project-visual,
-            .project-info,
-            .contact-left,
-            .section-bar,
-            footer {
-                padding-left: 22px;
-                padding-right: 22px;
+            main section[id] {
+                scroll-margin-top: 56px;
+            }
+
+            .topbar {
+                padding: 6px 14px;
+                font-size: 0.64rem;
+                letter-spacing: 0.04em;
+                gap: 4px 10px;
+            }
+
+            .topbar-dot {
+                width: 6px;
+                height: 6px;
+                margin-right: 6px;
+            }
+
+            .nav-inner {
+                min-height: 56px;
+            }
+
+            .brand {
+                padding: 0 12px 0 8px;
+            }
+
+            .brand-logo {
+                height: 42px;
+                width: 42px;
+            }
+
+            .brand-tag {
+                font-size: 0.62rem;
+                padding: 2px 5px;
+            }
+
+            .lang-btn {
+                padding: 0 9px;
+                font-size: 0.68rem;
+                min-width: 34px;
+            }
+
+            .theme-btn {
+                padding: 0 10px;
+                font-size: 0.68rem;
+            }
+
+            .theme-prefix {
+                display: none;
+            }
+
+            .menu-btn {
+                min-width: 48px;
+                padding: 0 12px;
+            }
+
+            .page {
+                border-left: 0;
+                border-right: 0;
             }
 
             .hero-left {
-                padding-top: 36px;
-                padding-bottom: 36px;
+                padding: 28px 18px;
+                gap: 24px;
+            }
+
+            .doc-label {
+                font-size: 0.66rem;
+                padding: 5px 10px;
+            }
+
+            .hero h1 {
+                margin: 16px 0 14px;
+                font-size: clamp(2.15rem, 10vw, 3rem);
+                line-height: 0.98;
+            }
+
+            .hero h1 .hl {
+                padding: 0 8px;
+            }
+
+            .hero-desc {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .cta-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .cta-row .btn,
+            .project-info .btn {
+                width: 100%;
+                justify-content: center;
+                min-height: 48px;
+                padding: 13px 20px;
+                font-size: 0.82rem;
             }
 
             .hero-specs {
-                grid-template-columns: 1fr;
-                margin: 0 -22px -36px;
+                grid-template-columns: repeat(2, 1fr);
+                margin: 0 -18px -28px;
             }
 
             .spec-cell {
-                border-right: 0;
+                padding: 12px 16px;
+                border-right: 1px solid var(--ink);
                 border-bottom: 1px solid var(--ink);
             }
 
-            .spec-cell:last-child {
+            .spec-cell:nth-child(2) {
+                border-right: 0;
+            }
+
+            .spec-cell:nth-child(3) {
+                grid-column: 1 / -1;
+                border-right: 0;
                 border-bottom: 0;
             }
 
+            .spec-cell small {
+                font-size: 0.62rem;
+                margin-bottom: 2px;
+            }
+
+            .spec-cell strong {
+                font-size: 0.84rem;
+            }
+
+            .hero-right {
+                padding: 22px 18px 28px;
+            }
+
+            .photo-frame {
+                max-width: 300px;
+                padding: 10px;
+                box-shadow: 4px 4px 0 var(--ink);
+            }
+
+            [data-theme="carbon"] .photo-frame {
+                box-shadow: 4px 4px 0 var(--accent);
+            }
+
+            .photo-caption {
+                margin-top: 10px;
+                padding-top: 8px;
+                font-size: 0.66rem;
+            }
+
+            .marquee {
+                padding: 10px 0;
+            }
+
+            .marquee-track {
+                gap: 24px;
+                font-size: 0.78rem;
+            }
+
+            .section-bar {
+                padding: 14px 18px;
+                gap: 10px;
+            }
+
+            .section-bar h2 {
+                font-size: clamp(1.2rem, 5.2vw, 1.55rem);
+            }
+
+            .section-code {
+                font-size: 0.68rem;
+                padding: 4px 8px;
+            }
+
             .skills-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skill-cell {
+                min-height: 118px;
+                padding: 16px 14px;
+                gap: 14px;
+            }
+
+            .skills-grid > .skill-cell:last-child:nth-child(odd) {
+                min-height: auto;
+            }
+
+            .skill-head {
+                font-size: 0.62rem;
+            }
+
+            .skill-body {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .skills-grid > .skill-cell:last-child:nth-child(odd) .skill-body {
+                flex-direction: row;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .skill-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
+            }
+
+            .skill-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .skill-body h3 {
+                font-size: 1.02rem;
+            }
+
+            .project-visual {
+                padding: 24px 18px;
+                gap: 16px;
+            }
+
+            .project-num {
+                font-size: 3.2rem;
+            }
+
+            .schematic-box {
+                padding: 12px 14px;
+                gap: 9px;
+            }
+
+            .sch-row {
+                font-size: 0.72rem;
+                gap: 10px;
+            }
+
+            .sch-row span:last-child {
+                text-align: right;
+            }
+
+            .project-info {
+                padding: 24px 18px 28px;
+                gap: 20px;
+            }
+
+            .project-meta {
+                gap: 6px;
+            }
+
+            .badge {
+                font-size: 0.66rem;
+                padding: 4px 8px;
+            }
+
+            .project-info h3 {
+                margin: 14px 0 10px;
+                font-size: 1.48rem;
+            }
+
+            .project-info p {
+                font-size: 0.94rem;
+                line-height: 1.62;
+            }
+
+            .stack-list {
+                margin-top: 16px;
+                gap: 6px;
+            }
+
+            .stack-item {
+                padding: 5px 9px;
+                font-size: 0.72rem;
+            }
+
+            .contact-left {
+                padding: 28px 18px;
+                gap: 12px;
+            }
+
+            .contact-left h2 {
+                font-size: clamp(1.55rem, 6.8vw, 2.2rem);
+            }
+
+            .contact-left p {
+                font-size: 0.94rem;
+                line-height: 1.6;
             }
 
             .social-row {
-                padding: 22px;
+                padding: 18px;
+                min-height: 60px;
             }
 
-            .social-row:hover {
-                padding-left: 28px;
+            .social-label {
+                font-size: 1.05rem;
+                gap: 12px;
+            }
+
+            .social-label i {
+                font-size: 1.2rem;
+                width: 24px;
+            }
+
+            footer {
+                padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* --- Layar Sangat Sempit (<= 520px) --- */
+        @media (max-width: 520px) {
+            .topbar-ext {
+                display: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand {
+                padding: 0 8px;
+            }
+
+            .brand-tag {
+                display: none;
             }
         }
     </style>
@@ -875,40 +1289,45 @@
 <body>
 
     <div class="topbar mono">
-        <div><span class="topbar-dot"></span>SYSTEM: ONLINE // PORTOFOLIO REV.2026</div>
+        <div><span class="topbar-dot"></span>SYSTEM: ONLINE<span class="topbar-ext" data-i18n="topbar.ext"> // PORTOFOLIO REV.2026</span></div>
         <div>BANDUNG / ID — <span id="clock">--:-- WIB</span></div>
     </div>
 
-    <header>
+    <header id="siteHeader">
         <div class="nav-inner">
-            <a href="#profil" class="brand" aria-label="Beranda VKZ">
+            <a href="#profil" class="brand" data-i18n-aria="brand.aria" aria-label="Beranda VKZ">
                 <img src="img/logo.png" alt="Logo V.KZ" width="54" height="54" class="brand-logo brand-logo--paper">
                 <img src="img/logo-carbon.png" alt="Logo V.KZ" width="54" height="54" class="brand-logo brand-logo--carbon">
                 <span class="brand-tag mono">SPEC</span>
             </a>
 
             <ul class="nav-links mono">
-                <li><a href="#profil" class="active"><span>01/</span>Profil</a></li>
-                <li><a href="#keahlian"><span>02/</span>Keahlian</a></li>
-                <li><a href="#proyek"><span>03/</span>Proyek</a></li>
-                <li><a href="#kontak"><span>04/</span>Kontak</a></li>
+                <li><a href="#profil" class="active"><span class="nav-num">01/</span><span data-i18n="nav.profile">Profil</span></a></li>
+                <li><a href="#keahlian"><span class="nav-num">02/</span><span data-i18n="nav.skills">Keahlian</span></a></li>
+                <li><a href="#proyek"><span class="nav-num">03/</span><span data-i18n="nav.projects">Proyek</span></a></li>
+                <li><a href="#kontak"><span class="nav-num">04/</span><span data-i18n="nav.contact">Kontak</span></a></li>
             </ul>
 
             <div class="header-controls">
-                <button type="button" class="theme-btn mono" id="themeToggle" aria-label="Ganti mode tampilan">
-                    Mode: Paper
+                <div class="lang-switch mono" role="group" data-i18n-aria="lang.group.aria" aria-label="Pilih bahasa">
+                    <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+                </div>
+                <button type="button" class="theme-btn mono" id="themeToggle" data-i18n-aria="theme.aria" aria-label="Ganti mode tampilan">
+                    <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                    <span><span class="theme-prefix">Mode: </span><span id="themeLabel">Paper</span></span>
                 </button>
-                <button type="button" class="menu-btn" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+                <button type="button" class="menu-btn" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
-        <nav class="mobile-menu mono" id="mobileMenu" aria-label="Navigasi seluler">
-            <a href="#profil">01 / Profil</a>
-            <a href="#keahlian">02 / Keahlian</a>
-            <a href="#proyek">03 / Proyek</a>
-            <a href="#kontak">04 / Kontak</a>
+        <nav class="mobile-menu mono" id="mobileMenu" data-i18n-aria="nav.mobile.aria" aria-label="Navigasi seluler">
+            <a href="#profil" class="active"><span>01 / <span data-i18n="nav.profile">Profil</span></span><span>→</span></a>
+            <a href="#keahlian"><span>02 / <span data-i18n="nav.skills">Keahlian</span></span><span>→</span></a>
+            <a href="#proyek"><span>03 / <span data-i18n="nav.projects">Proyek</span></span><span>→</span></a>
+            <a href="#kontak"><span>04 / <span data-i18n="nav.contact">Kontak</span></span><span>→</span></a>
         </nav>
     </header>
 
@@ -926,32 +1345,32 @@
                         Valerian<br>
                         Kamil <span class="hl">Zaeni</span>
                     </h1>
-                    <p class="hero-desc">
+                    <p class="hero-desc" data-i18n="hero.desc">
                         Membangun solusi digital dengan performa tinggi. Pengembang Web yang memadukan logika mekanik dan teknologi modern untuk hasil yang inovatif.
                     </p>
                 </div>
 
                 <div class="cta-row">
                     <a href="#proyek" class="btn btn-accent">
-                        Lihat Proyek <i class="fa-solid fa-arrow-down-right"></i>
+                        <span data-i18n="hero.cta.projects">Lihat Proyek</span> <i class="fa-solid fa-arrow-down-right"></i>
                     </a>
-                    <a href="#kontak" class="btn btn-outline">
+                    <a href="#kontak" class="btn btn-outline" data-i18n="hero.cta.contact">
                         Hubungi Saya
                     </a>
                 </div>
 
                 <div class="hero-specs mono">
                     <div class="spec-cell">
-                        <small>Disiplin</small>
+                        <small data-i18n="hero.spec.discipline.label">Disiplin</small>
                         <strong>Web &amp; Flutter</strong>
                     </div>
                     <div class="spec-cell">
-                        <small>Pendekatan</small>
-                        <strong>Logika Mekanik</strong>
+                        <small data-i18n="hero.spec.approach.label">Pendekatan</small>
+                        <strong data-i18n="hero.spec.approach.value">Logika Mekanik</strong>
                     </div>
                     <div class="spec-cell">
-                        <small>Status</small>
-                        <strong>Mahasiswa D4 - Aktif</strong>
+                        <small data-i18n="hero.spec.status.label">Status</small>
+                        <strong data-i18n="hero.spec.status.value">Mahasiswa D4 - Aktif</strong>
                     </div>
                 </div>
             </div>
@@ -963,7 +1382,7 @@
                     <span class="corner c-bl">+</span>
                     <span class="corner c-br">+</span>
                     <div class="photo-box">
-                        <img src="img/vkz-photo.jpg" alt="Foto Profil Valerian Kamil Zaeni">
+                        <img src="img/vkz-photo.jpg" data-i18n-alt="hero.photo.alt" alt="Foto Profil Valerian Kamil Zaeni">
                     </div>
                     <div class="photo-caption mono">
                         <span>FIG. 01</span>
@@ -982,6 +1401,7 @@
                 <span>JAVASCRIPT</span><span>•</span>
                 <span>FLUTTER</span><span>•</span>
                 <span>MECHANIC</span><span>•</span>
+                <span data-i18n="marquee.electronics">ELEKTRONIKA</span><span>•</span>
                 <span>WEB PERFORMANCE</span><span>•</span>
                 <span>HTML5</span><span>•</span>
                 <span>CSS3</span><span>•</span>
@@ -989,6 +1409,7 @@
                 <span>JAVASCRIPT</span><span>•</span>
                 <span>FLUTTER</span><span>•</span>
                 <span>MECHANIC</span><span>•</span>
+                <span data-i18n="marquee.electronics">ELEKTRONIKA</span><span>•</span>
                 <span>WEB PERFORMANCE</span><span>•</span>
             </div>
         </div>
@@ -996,8 +1417,8 @@
         <!-- 02 / Keahlian -->
         <section id="keahlian">
             <div class="section-bar">
-                <h2>Keahlian &amp; Stack</h2>
-                <span class="section-code mono">SEC.02 // 06 ITEM</span>
+                <h2 data-i18n="skills.title">Keahlian &amp; Stack</h2>
+                <span class="section-code mono" data-i18n="skills.code">SEC.02 // 07 ITEM</span>
             </div>
 
             <div class="skills-grid">
@@ -1052,14 +1473,22 @@
                         <h3>Mechanic</h3>
                     </div>
                 </div>
+
+                <div class="skill-cell">
+                    <div class="skill-head mono"><span>SK-07</span><span>CIRCUITS</span></div>
+                    <div class="skill-body">
+                        <div class="skill-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div>
+                        <h3 data-i18n="skills.electronics">Elektronika</h3>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- 03 / Proyek -->
         <section id="proyek">
             <div class="section-bar">
-                <h2>Proyek Terpilih</h2>
-                <span class="section-code mono">SEC.03 // 02 ITEM</span>
+                <h2 data-i18n="projects.title">Proyek Terpilih</h2>
+                <span class="section-code mono" data-i18n="projects.code">SEC.03 // 02 ITEM</span>
             </div>
 
             <!-- Proyek 01: Aplikasi Perawatan Motor -->
@@ -1073,7 +1502,7 @@
                         </div>
                         <div class="sch-row">
                             <span>DOMAIN</span>
-                            <span>PERAWATAN MOTOR</span>
+                            <span data-i18n="proj1.domain">PERAWATAN MOTOR</span>
                         </div>
                         <div class="sch-row">
                             <span>FORMAT</span>
@@ -1092,8 +1521,8 @@
                             <span class="badge">PRJ-01</span>
                             <span class="badge">LIVE RELEASE</span>
                         </div>
-                        <h3>Aplikasi Perawatan Motor</h3>
-                        <p>
+                        <h3 data-i18n="proj1.title">Aplikasi Perawatan Motor</h3>
+                        <p data-i18n="proj1.desc">
                             Sistem untuk mengelola dan memantau perawatan motor secara digital agar riwayat serta jadwal servis lebih rapi dan mudah dilacak.
                         </p>
                         <div class="stack-list mono">
@@ -1106,7 +1535,7 @@
 
                     <div>
                         <a href="https://moto-log-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
-                            Buka Live App <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span data-i18n="proj1.cta">Buka Live App</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
                 </div>
@@ -1123,7 +1552,7 @@
                         </div>
                         <div class="sch-row">
                             <span>DOMAIN</span>
-                            <span>KEUANGAN HARIAN</span>
+                            <span data-i18n="proj2.domain">KEUANGAN HARIAN</span>
                         </div>
                         <div class="sch-row">
                             <span>FORMAT</span>
@@ -1144,7 +1573,7 @@
                             <span class="badge">LIVE RELEASE</span>
                         </div>
                         <h3>SakuHarian</h3>
-                        <p>
+                        <p data-i18n="proj2.desc">
                             Aplikasi pencatat keuangan harian Android bergaya Neo-Brutalism yang 100% offline-first, gratis, tanpa iklan, dan tanpa akun. Dilengkapi Mode Privasi, Home Widget &amp; Quick Action, Celengan Target &amp; Streak Hemat, Rekap PDF, serta Backup JSON/CSV dalam Bahasa Indonesia dan Inggris.
                         </p>
                         <div class="stack-list mono">
@@ -1158,7 +1587,7 @@
 
                     <div>
                         <a href="https://sakuharian-gray.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
-                            Buka Web &amp; Unduh APK <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span data-i18n="proj2.cta">Buka Web &amp; Unduh APK</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
                 </div>
@@ -1168,9 +1597,9 @@
         <!-- 04 / Kontak -->
         <section id="kontak" class="contact-grid">
             <div class="contact-left">
-                <span class="section-code mono" style="width: fit-content;">SEC.04 // KONTAK</span>
-                <h2>Mari Berdiskusi &amp; Berkolaborasi</h2>
-                <p>
+                <span class="section-code mono" style="width: fit-content;" data-i18n="contact.code">SEC.04 // KONTAK</span>
+                <h2 data-i18n="contact.title">Mari Berdiskusi &amp; Berkolaborasi</h2>
+                <p data-i18n="contact.desc">
                     Terhubung langsung melalui GitHub, LinkedIn, atau Instagram untuk diskusi proyek, eksplorasi teknis, maupun peluang kerja sama.
                 </p>
             </div>
@@ -1200,13 +1629,150 @@
     </main>
 
     <script>
-        // Toggle Theme: Paper <-> Carbon
+        // Translations: Indonesian (default) & English
+        const TRANSLATIONS = {
+            id: {
+                'topbar.ext': ' // PORTOFOLIO REV.2026',
+                'brand.aria': 'Beranda VKZ',
+                'nav.profile': 'Profil',
+                'nav.skills': 'Keahlian',
+                'nav.projects': 'Proyek',
+                'nav.contact': 'Kontak',
+                'nav.mobile.aria': 'Navigasi seluler',
+                'lang.group.aria': 'Pilih bahasa',
+                'theme.aria': 'Ganti mode tampilan',
+                'menu.open': 'Buka menu',
+                'menu.close': 'Tutup menu',
+                'hero.desc': 'Membangun solusi digital dengan performa tinggi. Pengembang Web yang memadukan logika mekanik dan teknologi modern untuk hasil yang inovatif.',
+                'hero.cta.projects': 'Lihat Proyek',
+                'hero.cta.contact': 'Hubungi Saya',
+                'hero.spec.discipline.label': 'Disiplin',
+                'hero.spec.approach.label': 'Pendekatan',
+                'hero.spec.approach.value': 'Logika Mekanik',
+                'hero.spec.status.label': 'Status',
+                'hero.spec.status.value': 'Mahasiswa D4 - Aktif',
+                'hero.photo.alt': 'Foto Profil Valerian Kamil Zaeni',
+                'marquee.electronics': 'ELEKTRONIKA',
+                'skills.title': 'Keahlian & Stack',
+                'skills.code': 'SEC.02 // 07 ITEM',
+                'skills.electronics': 'Elektronika',
+                'projects.title': 'Proyek Terpilih',
+                'projects.code': 'SEC.03 // 02 ITEM',
+                'proj1.domain': 'PERAWATAN MOTOR',
+                'proj1.title': 'Aplikasi Perawatan Motor',
+                'proj1.desc': 'Sistem untuk mengelola dan memantau perawatan motor secara digital agar riwayat serta jadwal servis lebih rapi dan mudah dilacak.',
+                'proj1.cta': 'Buka Live App',
+                'proj2.domain': 'KEUANGAN HARIAN',
+                'proj2.desc': 'Aplikasi pencatat keuangan harian Android bergaya Neo-Brutalism yang 100% offline-first, gratis, tanpa iklan, dan tanpa akun. Dilengkapi Mode Privasi, Home Widget & Quick Action, Celengan Target & Streak Hemat, Rekap PDF, serta Backup JSON/CSV dalam Bahasa Indonesia dan Inggris.',
+                'proj2.cta': 'Buka Web & Unduh APK',
+                'contact.code': 'SEC.04 // KONTAK',
+                'contact.title': 'Mari Berdiskusi & Berkolaborasi',
+                'contact.desc': 'Terhubung langsung melalui GitHub, LinkedIn, atau Instagram untuk diskusi proyek, eksplorasi teknis, maupun peluang kerja sama.'
+            },
+            en: {
+                'topbar.ext': ' // PORTFOLIO REV.2026',
+                'brand.aria': 'VKZ Home',
+                'nav.profile': 'Profile',
+                'nav.skills': 'Skills',
+                'nav.projects': 'Projects',
+                'nav.contact': 'Contact',
+                'nav.mobile.aria': 'Mobile navigation',
+                'lang.group.aria': 'Select language',
+                'theme.aria': 'Toggle color theme',
+                'menu.open': 'Open menu',
+                'menu.close': 'Close menu',
+                'hero.desc': 'Building high-performance digital solutions. A Web Developer blending mechanical logic with modern technology for innovative results.',
+                'hero.cta.projects': 'View Projects',
+                'hero.cta.contact': 'Contact Me',
+                'hero.spec.discipline.label': 'Discipline',
+                'hero.spec.approach.label': 'Approach',
+                'hero.spec.approach.value': 'Mechanical Logic',
+                'hero.spec.status.label': 'Status',
+                'hero.spec.status.value': 'D4 Student - Active',
+                'hero.photo.alt': 'Profile photo of Valerian Kamil Zaeni',
+                'marquee.electronics': 'ELECTRONICS',
+                'skills.title': 'Skills & Stack',
+                'skills.code': 'SEC.02 // 07 ITEMS',
+                'skills.electronics': 'Electronics',
+                'projects.title': 'Selected Projects',
+                'projects.code': 'SEC.03 // 02 ITEMS',
+                'proj1.domain': 'MOTORCYCLE CARE',
+                'proj1.title': 'Motorcycle Maintenance App',
+                'proj1.desc': 'A digital system for managing and tracking motorcycle maintenance, keeping service history and schedules organized and easy to follow.',
+                'proj1.cta': 'Open Live App',
+                'proj2.domain': 'DAILY FINANCE',
+                'proj2.desc': 'A Neo-Brutalism Android daily expense tracker that is 100% offline-first, free, ad-free, and requires no account. Features Privacy Mode, Home Widget & Quick Action, Savings Goals & Saving Streak, PDF reports, and JSON/CSV backup in both Indonesian and English.',
+                'proj2.cta': 'Open Web & Download APK',
+                'contact.code': 'SEC.04 // CONTACT',
+                'contact.title': "Let's Connect & Collaborate",
+                'contact.desc': 'Connect directly via GitHub, LinkedIn, or Instagram for project discussions, technical exploration, or collaboration opportunities.'
+            }
+        };
+
         const root = document.documentElement;
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const siteHeader = document.getElementById('siteHeader');
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let currentLang = 'id';
+
+        function applyLanguage(lang) {
+            const dict = TRANSLATIONS[lang] || TRANSLATIONS.id;
+            currentLang = lang === 'en' ? 'en' : 'id';
+            root.setAttribute('lang', currentLang);
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('aria-label', dict[key]);
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('alt', dict[key]);
+                }
+            });
+
+            langButtons.forEach((btn) => {
+                const isActive = btn.getAttribute('data-lang') === currentLang;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
+            });
+
+            const isMenuOpen = mobileMenu.classList.contains('open');
+            menuToggle.setAttribute('aria-label', isMenuOpen ? dict['menu.close'] : dict['menu.open']);
+
+            try {
+                localStorage.setItem('vkz-lang', currentLang);
+            } catch (e) {}
+        }
+
+        langButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                applyLanguage(btn.getAttribute('data-lang'));
+            });
+        });
+
+        // Toggle Theme: Paper <-> Carbon
         const themeToggle = document.getElementById('themeToggle');
+        const themeLabel = document.getElementById('themeLabel');
+        const themeColorMeta = document.getElementById('themeColorMeta');
 
         function applyTheme(mode) {
             root.setAttribute('data-theme', mode);
-            themeToggle.textContent = mode === 'paper' ? 'Mode: Paper' : 'Mode: Carbon';
+            themeLabel.textContent = mode === 'paper' ? 'Paper' : 'Carbon';
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute('content', mode === 'paper' ? '#f1efe9' : '#0f0f10');
+            }
         }
 
         themeToggle.addEventListener('click', () => {
@@ -1215,12 +1781,11 @@
         });
 
         // Mobile Drawer
-        const menuToggle = document.getElementById('menuToggle');
-        const mobileMenu = document.getElementById('mobileMenu');
-
         function setMenu(open) {
+            const dict = TRANSLATIONS[currentLang];
             mobileMenu.classList.toggle('open', open);
             menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? dict['menu.close'] : dict['menu.open']);
             menuToggle.innerHTML = open
                 ? '<i class="fa-solid fa-xmark"></i>'
                 : '<i class="fa-solid fa-bars"></i>';
@@ -1234,9 +1799,27 @@
             link.addEventListener('click', () => setMenu(false));
         });
 
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('open') && !siteHeader.contains(e.target)) {
+                setMenu(false);
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') setMenu(false);
         });
+
+        window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+            if (e.matches) setMenu(false);
+        });
+
+        // Restore saved language (fallback: 'id')
+        try {
+            const savedLang = localStorage.getItem('vkz-lang');
+            if (savedLang === 'en' || savedLang === 'id') {
+                applyLanguage(savedLang);
+            }
+        } catch (e) {}
 
         // Live WIB Clock
         function updateClock() {
@@ -1252,9 +1835,9 @@
         updateClock();
         setInterval(updateClock, 30000);
 
-        // Scroll Spy
+        // Scroll Spy (Desktop & Mobile)
         const sections = document.querySelectorAll('main section[id]');
-        const navItems = document.querySelectorAll('.nav-links a');
+        const navItems = document.querySelectorAll('.nav-links a, .mobile-menu a');
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
